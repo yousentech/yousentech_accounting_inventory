@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="view_stock_picking_form">
+            <field name="name">stock.picking.form.inherit</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='origin']" position="after">
+                    <field name="check_analytic_group"  invisible="1"/>
+                    <field name="sale_id"  invisible="1"/>
+                    <field name="stock_picking_expense_account_id" invisible="sale_id == False" />
+                    <field name="analytic_distribution" invisible="not check_analytic_group or sale_id == False" widget="analytic_distribution" />
+                </xpath>
+                   <xpath expr="//field[@name='product_id']" position="after">
+                    <field name="picking_id"  invisible="1"/>
+                    <field name="analytic_distribution" widget="analytic_distribution" invisible=" picking_id.check_analytic_group == False or picking_id.sale_id == False" />            
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
